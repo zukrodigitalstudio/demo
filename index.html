@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fonda &amp; Mesa — Sitio de ejemplo para gastronomía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAF8F3;
+    --bg-alt: #F1ECE1;
+    --ink: #211F1B;
+    --ink-soft: #55503F;
+    --green: #3F4A3D;
+    --green-deep: #2B332A;
+    --brass: #B08D57;
+    --stone: #8C8878;
+    --white: #FFFFFF;
+    --radius: 2px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Public Sans', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ display:block; width:100%; height:100%; object-fit: cover; }
+  .container{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .eyebrow{
+    font-family: 'Public Sans', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--brass);
+  }
+  section{ padding: 96px 0; }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding: 15px 30px;
+    border-radius: var(--radius);
+    font-weight:600;
+    font-size:0.95rem;
+    letter-spacing: 0.01em;
+    cursor:pointer;
+    transition: all .25s ease;
+    border: 1px solid transparent;
+  }
+  .btn-primary{ background: var(--brass); color: var(--white); }
+  .btn-primary:hover{ background:#9a7a49; }
+  .btn-ghost{ border-color: rgba(255,255,255,0.55); color: var(--white); }
+  .btn-ghost:hover{ background: rgba(255,255,255,0.12); }
+  .btn-dark{ background: var(--green); color: var(--white); }
+  .btn-dark:hover{ background: var(--green-deep); }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position: fixed; top:0; left:0; right:0; z-index: 100;
+    padding: 22px 0;
+    transition: background .3s ease, padding .3s ease, box-shadow .3s ease;
+  }
+  header .container{ display:flex; align-items:center; justify-content: space-between; }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+  .logo span{ color: var(--brass); }
+  nav ul{ display:flex; gap:36px; list-style:none; }
+  nav a{
+    color: var(--white);
+    font-size: 0.92rem;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 4px;
+  }
+  nav a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background: var(--brass); transition: width .25s ease;
+  }
+  nav a:hover::after{ width:100%; }
+  .nav-cta{ display:flex; align-items:center; gap:26px; }
+  header.scrolled{
+    background: var(--bg);
+    padding: 14px 0;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+  header.scrolled .logo, header.scrolled nav a{ color: var(--ink); }
+  header.scrolled .btn-ghost{ border-color: var(--ink); color: var(--ink); }
+  header.scrolled .btn-ghost:hover{ background: rgba(0,0,0,0.05); }
+
+  .menu-toggle{ display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .menu-toggle span{ width:24px; height:2px; background: var(--white); }
+  header.scrolled .menu-toggle span{ background: var(--ink); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    height: 100vh;
+    min-height: 640px;
+    display:flex;
+    align-items:flex-end;
+    color: var(--white);
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(180deg, rgba(20,18,15,0.35) 0%, rgba(20,18,15,0.55) 60%, rgba(20,18,15,0.92) 100%),
+      url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=80') center/cover;
+    transform: scale(1.05);
+  }
+  .hero-content{ position: relative; padding-bottom: 96px; max-width: 720px; }
+  .hero .eyebrow{ color: #E4D3AE; }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height: 1.05;
+    margin: 18px 0 22px;
+  }
+  .hero p{
+    font-size: 1.08rem;
+    color: rgba(255,255,255,0.86);
+    max-width: 520px;
+    margin-bottom: 34px;
+  }
+  .hero-actions{ display:flex; gap:16px; flex-wrap: wrap; }
+  .hero-scroll{
+    position:absolute; right: 32px; bottom: 40px;
+    writing-mode: vertical-rl;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.7);
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-scroll::after{
+    content:''; width:1px; height:50px; background: rgba(255,255,255,0.5);
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .section-head{ max-width: 640px; margin-bottom: 56px; }
+  .section-head h2{ font-size: clamp(1.9rem, 3vw, 2.6rem); margin-top: 14px; }
+  .section-head p{ color: var(--ink-soft); margin-top: 16px; font-size: 1.02rem; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background: var(--bg); }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 64px;
+    align-items:center;
+  }
+  .about-media{
+    position:relative;
+    aspect-ratio: 4/5;
+    border-radius: var(--radius);
+    overflow:hidden;
+  }
+  .about-media img{ filter: saturate(0.98); }
+  .about-stat{
+    position:absolute;
+    bottom: -1px; right: -1px;
+    background: var(--green);
+    color: var(--white);
+    padding: 26px 30px;
+    text-align:center;
+    border-top-left-radius: var(--radius);
+  }
+  .about-stat .num{ font-family:'Fraunces', serif; font-size: 2.1rem; font-weight:700; }
+  .about-stat .label{ font-size: 0.72rem; text-transform:uppercase; letter-spacing: 0.14em; color: #C9CFC5; margin-top:2px; }
+  .about-body p{ color: var(--ink-soft); margin-bottom: 18px; }
+  .about-signature{
+    margin-top: 28px;
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--green);
+    border-left: 2px solid var(--brass);
+    padding-left: 18px;
+  }
+
+  /* ---------- MENU (signature element) ---------- */
+  .menu-section{ background: var(--green); color: var(--white); }
+  .menu-section .eyebrow{ color: #C9B98A; }
+  .menu-section .section-head h2{ color: var(--white); }
+  .menu-section .section-head p{ color: rgba(255,255,255,0.72); }
+
+  .menu-tabs{
+    display:flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    padding-bottom: 0;
+  }
+  .menu-tab{
+    background:none; border:none; cursor:pointer;
+    color: rgba(255,255,255,0.55);
+    font-family:'Public Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 12px 6px 16px;
+    position: relative;
+    letter-spacing: 0.02em;
+  }
+  .menu-tab.active{ color: var(--white); }
+  .menu-tab.active::after{
+    content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background: var(--brass);
+  }
+
+  .menu-grid{ display:none; grid-template-columns: 1fr 1fr; gap: 14px 56px; }
+  .menu-grid.active{ display:grid; }
+  .menu-item{ padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .menu-item-top{ display:flex; align-items: baseline; gap: 10px; }
+  .menu-item-top .name{ font-family:'Fraunces', serif; font-size: 1.12rem; font-weight: 600; white-space: nowrap; }
+  .menu-item-top .leader{ flex:1; border-bottom: 1px dotted rgba(255,255,255,0.35); transform: translateY(-4px); }
+  .menu-item-top .price{ font-family:'Fraunces', serif; font-weight:600; color: var(--brass); white-space: nowrap; }
+  .menu-item .desc{ color: rgba(255,255,255,0.62); font-size: 0.92rem; margin-top: 6px; max-width: 480px; }
+
+  /* ---------- GALLERY ---------- */
+  .gallery{ background: var(--bg); }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 130px;
+    gap: 14px;
+  }
+  .gallery-grid a{ overflow:hidden; border-radius: var(--radius); position:relative; display:block; }
+  .gallery-grid img{ transition: transform .5s ease; }
+  .gallery-grid a:hover img{ transform: scale(1.07); }
+  .g1{ grid-column: span 2; grid-row: span 2; }
+  .g2{ grid-column: span 2; grid-row: span 1; }
+  .g3{ grid-column: span 1; grid-row: span 1; }
+  .g4{ grid-column: span 1; grid-row: span 1; }
+  .g5{ grid-column: span 2; grid-row: span 1; }
+  .g6{ grid-column: span 2; grid-row: span 1; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{ background: var(--bg-alt); }
+  .testi-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .testi-card{
+    background: var(--white);
+    padding: 34px 30px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .testi-quote{ font-family:'Fraunces', serif; font-size: 2.4rem; color: var(--brass); line-height: 1; }
+  .testi-text{ margin: 10px 0 22px; color: var(--ink-soft); font-size: 0.98rem; }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width: 42px; height:42px; border-radius: 50%; overflow:hidden; flex-shrink:0;
+  }
+  .testi-name{ font-weight: 600; font-size: 0.92rem; }
+  .testi-role{ color: var(--stone); font-size: 0.82rem; }
+
+  /* ---------- HOURS / LOCATION ---------- */
+  .visit{ background: var(--bg); }
+  .visit-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: stretch;
+  }
+  .visit-map{
+    border-radius: var(--radius);
+    overflow:hidden;
+    min-height: 340px;
+    position:relative;
+  }
+  .hours-table{ width:100%; border-collapse: collapse; margin-top: 24px; }
+  .hours-table tr{ border-bottom: 1px solid rgba(0,0,0,0.08); }
+  .hours-table td{ padding: 13px 0; font-size: 0.96rem; }
+  .hours-table td:first-child{ color: var(--ink-soft); }
+  .hours-table td:last-child{ text-align:right; font-weight:600; }
+  .visit-contact{ margin-top: 30px; display:flex; flex-direction:column; gap: 8px; color: var(--ink-soft); font-size: 0.95rem; }
+  .visit-contact strong{ color: var(--ink); }
+
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{
+    background: var(--ink);
+    color: var(--white);
+    padding: 72px 0;
+    text-align:center;
+  }
+  .cta-strip h2{ color: var(--white); font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 24px; }
+  .cta-strip .btn-primary{ padding: 17px 38px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background: var(--green-deep); color: rgba(255,255,255,0.78); padding: 64px 0 28px; }
+  .footer-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-logo{ font-family:'Fraunces', serif; font-size: 1.3rem; font-weight:700; color: var(--white); margin-bottom: 14px; }
+  .footer-col h4{ color: var(--white); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 18px; }
+  .footer-col ul{ list-style:none; display:flex; flex-direction:column; gap: 11px; font-size: 0.92rem; }
+  .footer-col a:hover{ color: var(--brass); }
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 24px;
+    display:flex; justify-content: space-between; align-items:center;
+    font-size: 0.8rem; color: rgba(255,255,255,0.5);
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 860px){
+    nav, .nav-cta .btn-ghost{ display:none; }
+    .menu-toggle{ display:flex; }
+    .about-grid, .visit-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; }
+    .menu-grid.active{ grid-template-columns: 1fr; }
+    .testi-grid{ grid-template-columns: 1fr; }
+    .gallery-grid{ grid-template-columns: repeat(2, 1fr); }
+    .g1,.g2,.g5,.g6{ grid-column: span 2; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="container">
+    <a href="#top" class="logo">Fonda <span>&amp;</span> Mesa</a>
+    <nav>
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#visita">Visitanos</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#visita" class="btn btn-ghost">Contacto</a>
+      <a href="#reserva" class="btn btn-primary">Reservar mesa</a>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <p class="eyebrow">Plantilla de ejemplo · Sector gastronómico</p>
+    <h1>Un sitio para que cualquier cocina cuente su historia</h1>
+    <p>Este es un diseño de demostración, pensado para adaptarse a restaurantes, cafés, parrillas, pastelerías o cualquier propuesta gastronómica. Cambiá los textos, fotos y colores por los tuyos.</p>
+    <div class="hero-actions">
+      <a href="#reserva" class="btn btn-primary">Reservar mesa</a>
+      <a href="#menu" class="btn btn-ghost">Ver el menú</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Descubrí más</div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="container about-grid">
+    <div class="about-media">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Interior del restaurante">
+      <div class="about-stat">
+        <div class="num">12+</div>
+        <div class="label">Años de trayectoria</div>
+      </div>
+    </div>
+    <div class="about-body">
+      <p class="eyebrow">Nuestra historia</p>
+      <h2>Cocina con identidad, servida con calma</h2>
+      <p>Este bloque de texto es un ejemplo: acá va la historia real del lugar. Cómo nació, quién está detrás de la cocina, qué producto local se usa y qué hace única a la propuesta.</p>
+      <p>La idea de esta plantilla es que sirva para cualquier tipo de cocina: de autor, tradicional, vegetariana, de mar o de barrio. Solo hace falta reemplazar el contenido.</p>
+      <p class="about-signature">"Cada plato cuenta algo. Nosotros solo ponemos la mesa."</p>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Carta</p>
+      <h2>Una selección de nuestro menú</h2>
+      <p>Ejemplos de categorías y platos. Los precios y descripciones son ilustrativos.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-target="entradas">Entradas</button>
+      <button class="menu-tab" data-target="principales">Principales</button>
+      <button class="menu-tab" data-target="postres">Postres</button>
+      <button class="menu-tab" data-target="bebidas">Bebidas</button>
+    </div>
+
+    <div class="menu-grid active" id="entradas">
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Tabla de entrada</span><span class="leader"></span><span class="price">$8.500</span></div>
+        <p class="desc">Selección de productos de estación para compartir, con pan de masa madre.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Sopa del día</span><span class="leader"></span><span class="price">$5.200</span></div>
+        <p class="desc">Receta que cambia según la temporada y el mercado.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Ensalada de la huerta</span><span class="leader"></span><span class="price">$6.100</span></div>
+        <p class="desc">Vegetales frescos, semillas tostadas y vinagreta de la casa.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Empanadas caseras</span><span class="leader"></span><span class="price">$4.800</span></div>
+        <p class="desc">Tres unidades, receta tradicional al horno.</p>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="principales">
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Plato principal de la casa</span><span class="leader"></span><span class="price">$14.900</span></div>
+        <p class="desc">La especialidad de la cocina, acompañada de guarnición de estación.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Pasta artesanal</span><span class="leader"></span><span class="price">$11.300</span></div>
+        <p class="desc">Elaborada en casa, con salsa a elección.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Pescado del día</span><span class="leader"></span><span class="price">$16.200</span></div>
+        <p class="desc">Según disponibilidad de mercado, con vegetales grillados.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Opción vegetariana</span><span class="leader"></span><span class="price">$10.500</span></div>
+        <p class="desc">Plato pensado para dietas vegetarianas, con proteína vegetal.</p>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="postres">
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Postre de la casa</span><span class="leader"></span><span class="price">$5.500</span></div>
+        <p class="desc">Receta insignia, distinta en cada temporada.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Tarta artesanal</span><span class="leader"></span><span class="price">$4.900</span></div>
+        <p class="desc">Elaborada diariamente con fruta fresca.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Helado artesanal</span><span class="leader"></span><span class="price">$4.300</span></div>
+        <p class="desc">Dos bochas a elección de sabor.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Selección de quesos</span><span class="leader"></span><span class="price">$7.200</span></div>
+        <p class="desc">Maridaje sugerido según la carta de bebidas.</p>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="bebidas">
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Copa de vino de la casa</span><span class="leader"></span><span class="price">$3.800</span></div>
+        <p class="desc">Selección de bodegas locales, tinto o blanco.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Cerveza artesanal</span><span class="leader"></span><span class="price">$3.200</span></div>
+        <p class="desc">Variedad de estilos, producción local.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Café de especialidad</span><span class="leader"></span><span class="price">$2.400</span></div>
+        <p class="desc">Tueste propio, distintos métodos de extracción.</p>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-top"><span class="name">Jugo natural</span><span class="leader"></span><span class="price">$2.900</span></div>
+        <p class="desc">Fruta fresca de estación, sin conservantes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Ambiente</p>
+      <h2>Un vistazo al lugar y a la cocina</h2>
+    </div>
+    <div class="gallery-grid">
+      <a class="g1"><img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?auto=format&fit=crop&w=800&q=80" alt="Mesa del restaurante"></a>
+      <a class="g2"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Plato preparado"></a>
+      <a class="g3"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80" alt="Ensalada fresca"></a>
+      <a class="g4"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=500&q=80" alt="Mesa servida"></a>
+      <a class="g5"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="Plato gourmet"></a>
+      <a class="g6"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=80" alt="Salón del restaurante"></a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="opiniones">
+  <div class="container">
+    <div class="section-head center" style="margin-left:auto;margin-right:auto;">
+      <p class="eyebrow" style="text-align:center;">Opiniones</p>
+      <h2>Lo que dicen quienes ya nos visitaron</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">La atención fue excelente y cada plato tenía un cuidado que se nota. Sin dudas volvemos pronto.</p>
+        <div class="testi-person">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Cliente"></div>
+          <div><div class="testi-name">Nombre Apellido</div><div class="testi-role">Cliente frecuente</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Un lugar ideal para ocasiones especiales. El ambiente acompaña muy bien la propuesta de cocina.</p>
+        <div class="testi-person">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=100&q=80" alt="Cliente"></div>
+          <div><div class="testi-name">Nombre Apellido</div><div class="testi-role">Reseña verificada</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Buena relación entre calidad y precio, con opciones para distintos gustos y dietas.</p>
+        <div class="testi-person">
+          <div class="testi-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Cliente"></div>
+          <div><div class="testi-name">Nombre Apellido</div><div class="testi-role">Cliente</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visita">
+  <div class="container visit-grid">
+    <div class="visit-map">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Ubicación del restaurante">
+    </div>
+    <div>
+      <p class="eyebrow">Horarios y ubicación</p>
+      <h2>Te esperamos</h2>
+      <table class="hours-table">
+        <tr><td>Lunes a viernes</td><td>12:00 – 15:30 / 20:00 – 00:00</td></tr>
+        <tr><td>Sábados</td><td>12:00 – 00:30</td></tr>
+        <tr><td>Domingos</td><td>12:00 – 16:00</td></tr>
+        <tr><td>Feriados</td><td>Consultar disponibilidad</td></tr>
+      </table>
+      <div class="visit-contact">
+        <div><strong>Dirección:</strong> Calle de ejemplo 123, Ciudad</div>
+        <div><strong>Teléfono:</strong> +54 9 000 000-0000</div>
+        <div><strong>Email:</strong> contacto@fondaymesa.com</div>
+      </div>
+      <a href="#reserva" class="btn btn-dark" style="margin-top:26px;">Reservar mesa</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-strip" id="reserva">
+  <div class="container">
+    <h2>¿Listo para reservar tu mesa?</h2>
+    <a href="tel:+5490000000000" class="btn btn-primary">Llamar para reservar</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Fonda &amp; Mesa</div>
+        <p style="max-width:280px; font-size:0.9rem;">Plantilla de sitio web de ejemplo para negocios gastronómicos. Reemplazá este texto por la descripción real de tu marca.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#galeria">Galería</a></li>
+          <li><a href="#visita">Visitanos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>contacto@fondaymesa.com</li>
+          <li>+54 9 000 000-0000</li>
+          <li>Calle de ejemplo 123</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Redes</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Fonda &amp; Mesa. Sitio de ejemplo.</span>
+      <span>Diseño de demostración — reemplazar por contenido real.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header con fondo sólido al hacer scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  // Tabs del menú
+  const tabs = document.querySelectorAll('.menu-tab');
+  const grids = document.querySelectorAll('.menu-grid');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      grids.forEach(g => g.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
